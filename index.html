@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOJU Academy</title>
+<meta name="apple-mobile-web-app-title" content="GOJU">
+<meta name="theme-color" content="#1B2A4A">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+// Opened from the home-screen icon (?go=1): go straight to the portal.
+var PORTAL = 'https://script.google.com/macros/s/AKfycbyR9nDlnyWpYcW1y6sbpkEyzzgzTUMyJohBqwtrA-XkMtDsSN4czskzfaC2e0bbNBk/exec';
+if (/[?&]go=1/.test(location.search)) location.replace(PORTAL);
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F5EF;color:#1B2A4A;font:16px/1.5 Fredoka,system-ui,sans-serif;padding:24px}
+.card{max-width:380px;width:100%;text-align:center}
+.logo{width:110px;height:auto;margin:0 auto 6px;display:block}
+h1{margin:0;font-size:30px;font-weight:600}
+.tag{margin:2px 0 22px;color:#C2410C;font-weight:600}
+.open{display:block;background:#1B2A4A;color:#fff;text-decoration:none;font-weight:600;font-size:19px;padding:15px;border-radius:16px}
+.open:focus-visible{outline:3px solid #F2B33D;outline-offset:3px}
+.tip{margin-top:26px;background:#fff;border-radius:16px;padding:16px 18px;text-align:left;box-shadow:0 4px 14px rgba(27,42,74,.08);font-size:15px;color:#3B4763}
+.tip b{color:#1B2A4A}
+.tip p{margin:0 0 8px}
+.tip p:last-child{margin:0}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="icon-192.png" alt="GOJU Academy">
+  <h1>GOJU Academy</h1>
+  <p class="tag">Let's practice together!</p>
+  <a class="open" href="https://script.google.com/macros/s/AKfycbyR9nDlnyWpYcW1y6sbpkEyzzgzTUMyJohBqwtrA-XkMtDsSN4czskzfaC2e0bbNBk/exec">Open</a>
+  <section class="tip" aria-label="Add to your home screen">
+    <p><b>Put GOJU on your home screen</b></p>
+    <p id="ios"><b>iPhone / iPad:</b> tap Share <span aria-hidden="true">⬆︎</span>, then <b>Add to Home Screen</b>.</p>
+    <p id="android"><b>Android:</b> tap the menu <span aria-hidden="true">⋮</span>, then <b>Add to Home screen</b>.</p>
+  </section>
+</main>
+<script>
+// Save the "?go=1" address, so the home-screen icon opens the portal straight away.
+try { if (!/[?&]go=1/.test(location.search)) history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
+var ua = navigator.userAgent;
+if (/iPhone|iPad|iPod/.test(ua)) document.getElementById('android').hidden = true;
+else if (/Android/.test(ua)) document.getElementById('ios').hidden = true;
+</script>
+</body>
+</html>
