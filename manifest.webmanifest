@@ -2,7 +2,7 @@
   "name": "GOJU Academy",
   "short_name": "GOJU",
   "start_url": "./?go=1",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#F7F5EF",
   "theme_color": "#1B2A4A",
   "icons": [

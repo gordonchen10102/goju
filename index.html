@@ -2,17 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GOJU Academy</title>
 <meta name="apple-mobile-web-app-title" content="GOJU">
 <meta name="theme-color" content="#1B2A4A">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>
-// Opened from the home-screen icon (?go=1): go straight to the portal.
+// Opened from the home-screen icon (?go=1): show the portal full-screen inside this page,
+// so the phone keeps it as an app (no address bar or browser buttons).
 var PORTAL = 'https://script.google.com/macros/s/AKfycbyR9nDlnyWpYcW1y6sbpkEyzzgzTUMyJohBqwtrA-XkMtDsSN4czskzfaC2e0bbNBk/exec';
-if (/[?&]go=1/.test(location.search)) location.replace(PORTAL);
+var APP = /[?&]go=1/.test(location.search);
+if (APP) document.documentElement.className = 'app';
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -28,9 +33,15 @@ h1{margin:0;font-size:30px;font-weight:600}
 .tip b{color:#1B2A4A}
 .tip p{margin:0 0 8px}
 .tip p:last-child{margin:0}
+html.app,html.app body{margin:0;padding:0;height:100%;overflow:hidden;background:#F7F5EF}
+html.app body{display:block}
+html.app .card{display:none}
+#portal{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#F7F5EF}
+html.app #portal{display:block}
 </style>
 </head>
 <body>
+<iframe id="portal" title="GOJU Academy" allow="autoplay; clipboard-write"></iframe>
 <main class="card">
   <img class="logo" src="icon-192.png" alt="GOJU Academy">
   <h1>GOJU Academy</h1>
@@ -43,6 +54,7 @@ h1{margin:0;font-size:30px;font-weight:600}
   </section>
 </main>
 <script>
+if (APP) document.getElementById('portal').src = PORTAL;
 // Save the "?go=1" address, so the home-screen icon opens the portal straight away.
 try { if (!/[?&]go=1/.test(location.search)) history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
 var ua = navigator.userAgent;
