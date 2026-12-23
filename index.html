@@ -54,6 +54,20 @@ html.app #portal{display:block}
   </section>
 </main>
 <script>
+// Keep the student's portal sign-in here, on this site. iPhones may forget a sign-in that is saved
+// by the portal inside the frame, so the portal sends it here and asks for it back when it opens.
+window.addEventListener('message', function (e) {
+  if (!/^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin)) return;
+  var d = e.data;
+  if (!d || typeof d !== 'object' || !d.goju) return;
+  try {
+    if (d.goju === 'set') {
+      if (d.t) localStorage.setItem('goju_token', String(d.t)); else localStorage.removeItem('goju_token');
+    } else if (d.goju === 'get') {
+      e.source.postMessage({ goju: 'token', t: localStorage.getItem('goju_token') || '' }, e.origin);
+    }
+  } catch (x) {}
+});
 if (APP) document.getElementById('portal').src = PORTAL;
 // Save the "?go=1" address, so the home-screen icon opens the portal straight away.
 try { if (!/[?&]go=1/.test(location.search)) history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
